@@ -1,0 +1,258 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ MB_suppliment.name }} - Product Details</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .star-rating {
+            font-size: 1.5rem;
+            color: #ffc107; /* Gold */
+        }
+        table,th,td{
+            border: 1px solid black;
+            padding: 6px ;
+            margin-left: 40px;
+            margin-right: 20px;
+
+
+        }
+        table,th{
+            text-align: center;
+        }
+        body {
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+  }
+  .main-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .rating-stars i {
+    color: #ffb400;
+  }
+  .review-box {
+    border: 1px solid #e1e1e1;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+  .progress {
+    height: 6px;
+  }
+  .small-text {
+    font-size: 14px;
+    color: gray;
+  }
+
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ MB_suppliment.img.url }}" alt="{{ MB_suppliment.name }}" class="img-fluid rounded shadow-sm">
+        </div>
+        <div class="col-md-6">
+            <h3 class="fs-4">{{ MB_suppliment.name }}</h3>
+            <p><strong class="card-text text-danger">Price: ₹{{ MB_suppliment.prize }}</strong> ₹<del>{{ MB_suppliment.mrp }}</del> <strong class="card-text text-success">{{MB_suppliment.discount}}% off</strong></p>
+
+            <!-- Dummy Star Rating (5 stars filled) -->
+            <div class="star-rating mb-3" aria-label="Rating">
+                
+            </div>
+                <!-- Success and Error Messages -->
+            {% if errormsg %}
+            <div class="alert alert-danger mt-3">{{ errormsg }}</div>
+            {% endif %}
+            {% if success %}
+            <div class="alert alert-success mt-3">{{ success }}</div>
+            {% endif %}
+
+                        <!-- Add to Cart Button -->
+                        
+            
+
+            <!-- Buttons -->
+            <form method="post" action="{% url 'addtocart' MB_suppliment.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary me-2">Add to Cart</button>
+
+                <button type="button" class="btn btn-warning"><a href="{% url 'cartt' %}">Buy Now</a></button>
+            </form>
+            <div class="offer-section container my-4 p-4">
+                <h4 class="offer-title mb-3">Offers & Benefits</h4>
+                <p class="offer-subtext text-muted">(Available the offers on cart)</p>
+
+                <div class="offer-box p-3 mt-3">
+                    <label for="offerSelect" class="form-label fw-semibold">Select Offer</label>
+                    <select id="offerSelect" class="form-select mb-3">
+                    <option selected>Extra 4% Off on Prepaid Orders</option>
+                    <option>Buy 1 Get 1 Free</option>
+                    <option>Flat ₹100 Off on Orders Above ₹999</option>
+                    <option>Free Shipping on Orders Above ₹499</option>
+                    </select>
+
+                    <div class="offer-details d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="mb-1 fw-semibold text-success">Extra 4% Off on Prepaid Orders</p>
+                        <p class="text-muted small mb-0">Use code: <strong>GAINX5</strong></p>
+                    </div>
+                    <div class="text-end">
+                        <button class="btn btn-outline-primary btn-sm copy-btn" onclick="copyCoupon()">Copy Code</button>
+                        
+                    </div>
+                    </div>
+
+                    <p class="text-muted mt-2 small">
+                    <a href="#" class="text-decoration-none">T & C</a>
+                    </p>
+                    <div class="d-grid gap-2 col-6 mx-auto">
+                        <button  type="button" class="btn btn-warning"><a href="{% url 'cartt' %}" >View Cart</a></button>
+                    </div>
+                    <a href="{% url 'index' %}" class="btn btn-secondary mt-4 d-block">← Back to Home</a>
+                </div>
+            </div>     
+        </div>
+    </div>
+    <div class="d_btn">
+        <button type="button" class="btn btn-dark">Description</button>
+        <button type="button" class="btn active" data-bs-toggle="button" aria-pressed="true">Key Benefits</button>
+        <button type="button" class="btn active" data-bs-toggle="button" aria-pressed="true">Nutritional Information</button>
+    </div>
+    <br><h6>MuscleBlaze Super Gainer XXL, 2 kg/ 4.4 lb Cookies & Cream</h6>
+    <p><strong>Disclaimer:</strong> The offers mentioned are subject to change and may not be available at the time of purchase.</p>
+    <p>Trying to incorporate a high-calorie diet plan into your fitness routine? If you are unable to fulfill the meal requirements to get in as many calories as you need for a sturdy physique and great gains, what you need is a good supplement to do this for you. </p>
+    <table>
+        <tr >
+            <th colspan="2">{{MB_suppliment.name}}</th>
+        </tr>
+        <tr>
+            <td>Approx. Composition	</td>
+            <td>Per 150g Serving</td>
+        </tr>
+        <tr>
+            <td>Energy(kcal)</td>
+            <td>552</td>
+        </tr>
+        <tr>
+            <td>Carbohydrates(g)</td>
+            <td>75</td>
+        </tr>
+        <tr>
+            <td>Protein(g)</td>
+            <td>22</td>
+        </tr>
+        <tr>
+            <td>L-Glutamine(mg)</td>
+            <td>500</td>
+        </tr>
+        <tr>
+            <td>Vitamin A (IU)</td>
+            <td>202.5</td>
+        </tr>
+        <tr>
+            <td>Calcium(mg)</td>
+            <td>112.5</td>
+        </tr>
+    </table><br>
+    <p><h6>High-End Proteins:</h6> MuscleBlaze Super Gainer XXL, 2 kg/ 4.4 lb Cookies & Cream provides you with 22.5 grams of protein in each serving. This protein blend consists of high-end sources such as whey, casein, and milk, giving your muscles a steady supply of nutrients to prevent muscle loss and to help you see more gains in a shorter span of time.</p>
+    <p><h6>Increased Glycogen Levels:</h6> With each serving of this supplement, you have the advantage of 112g of complex carbohydrates. These complex carbs are absorbed slowly to ensure that you maintain high glycogen levels. That way, you are able to stay energetic and perform better even with the most intense training routines.</p>
+    <p><h6>More Energy and Better Immunity:</h6>  Besides a steady source of glycogen, MuscleBlaze Super Gainer XXL, 2 kg/ 4.4 lb Cookies & Cream give you a blend of 27 essential vitamins and minerals. These micronutrients are necessary to prevent any muscle fatigue. They also increase immunity, which is extremely important for bodybuilders who are chasing extreme fitness goals.</p>
+    <p>MuscleBlaze Super Gainer XXL, 2 kg/ 4.4 lb Cookies & Cream is one of the tastiest supplements available. It is also available in a delicious chocolate flavor. You can make tasty and thick shakes with this supplement to also keep your cravings at bay. Get ready to Consume MuscleBlaze Super Gainer XXL?</p>
+
+
+
+
+<div class="main-container">
+  <h4 class="text-center fw-bold mb-4">{{MB_suppliment.name}} Reviews</h4>
+
+  <div class="row">
+    <!-- Left Section -->
+    <div class="col-md-4">
+      <h6 class="fw-bold text-secondary">Customer Reviews</h6>
+      <h3>4.4 ⭐⭐⭐⭐☆</h3>
+      <p class="small-text">Based on 1,898 customer ratings</p>
+
+      <div>
+        <p class="mb-1">5 star <span class="float-end">65%</span></p>
+        <div class="progress"><div class="progress-bar bg-warning" style="width:65%"></div></div>
+
+        <p class="mb-1 mt-2">4 star <span class="float-end">22%</span></p>
+        <div class="progress"><div class="progress-bar bg-warning" style="width:22%"></div></div>
+
+        <p class="mb-1 mt-2">3 star <span class="float-end">5%</span></p>
+        <div class="progress"><div class="progress-bar bg-warning" style="width:5%"></div></div>
+
+        <p class="mb-1 mt-2">2 star <span class="float-end">2%</span></p>
+        <div class="progress"><div class="progress-bar bg-warning" style="width:2%"></div></div>
+
+        <p class="mb-1 mt-2">1 star <span class="float-end">6%</span></p>
+        <div class="progress"><div class="progress-bar bg-warning" style="width:6%"></div></div>
+      </div>
+
+      <hr>
+
+      <p>Taste ⭐⭐⭐⭐☆ <span class="float-end">4.4</span></p>
+      <p>Mixability ⭐⭐⭐⭐☆ <span class="float-end">4.3</span></p>
+      <p>Efficacy ⭐⭐⭐⭐☆ <span class="float-end">4.2</span></p>
+      <p>Value for money ⭐⭐⭐⭐☆ <span class="float-end">4.4</span></p>
+    </div>
+
+    <!-- Right Section -->
+    <div class="col-md-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="fw-bold mb-0">All Flavour (1,898 reviews)</p>
+        <select class="form-select form-select-sm w-auto">
+          <option selected>Sort by: All</option>
+        </select>
+      </div>
+
+      <div class="review-box">
+        <p class="fw-bold mb-1">Vikas Singh Gaur ⭐⭐⭐⭐⭐</p>
+        <p class="small-text mb-1">Apr 11, 2018 • 6.6 lb Cookies & Cream</p>
+        <p><strong>MuscleBlaze super gainer xxl 3kg only 1649? wow</strong></p>
+        <p>Thank uh MuscleBlaze 3kg only 1649? Wow it’s so good I’m gain my wt 5 kg only 20 days.. me bahoot khush hu. 
+        itna kam me mujhe mila super gainer xxl 3kg ab next time fir is ka price kam hoga to me phir khariduga.</p>
+        <p class="small-text">57 people found this helpful</p>
+        <button class="btn btn-outline-secondary btn-sm">Helpful</button>
+        <button class="btn btn-outline-secondary btn-sm">Report Abuse</button>
+      </div>
+
+      <div class="review-box">
+        <p class="fw-bold mb-1">User ⭐⭐⭐⭐⭐</p>
+        <p class="small-text mb-1">Nov 15, 2017 • 4.4 lb Chocolate</p>
+        <p><strong>Nice product</strong></p>
+        <p>Nice product from MB..am using now 1 week..I take Mb after my breakfast and after my workout..thankz to MB best gainer ever…</p>
+        <p class="small-text">35 people found this helpful</p>
+        <button class="btn btn-outline-secondary btn-sm">Helpful</button>
+        <button class="btn btn-outline-secondary btn-sm">Report Abuse</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div><a href="https://www.muscleblaze.com/" class="btn btn-dark mt-4 d-block">Go to official page</a></div>
+<div>       
+<script>
+    function copyCoupon() {
+        navigator.clipboard.writeText("GAINX5");
+        alert("Coupon code GAINX5 copied!");
+    }
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+{% endblock %}
