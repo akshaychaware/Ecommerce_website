@@ -7,7 +7,7 @@ from django.shortcuts import render,redirect
 from .models import *
 
 try:
-    import razorpay
+    import razorpay # type: ignore
 except ImportError:
     razorpay = None
 
@@ -185,9 +185,9 @@ def pay(request):
             s = s + p.pid.prize * p.qty
             print(s)
 
-        client = razorpay.Client(auth=("rzp_test_RTGbk96sQcEcoy", "YN3eqOZMp7bAAGzI7cVJnxvd"))
+        client = razorpay.Client(auth=("rzp_test_RTGbk96sQcEcoy", "YN3eqOZMp7bAAGzI7cVJnxvd")) # type: ignore
         data = { "amount": s*100, "currency": "INR", "receipt": "order_rcptid_" + str(oid) }
-        payment = client.order.create(data=data)
+        payment = client.order.create(data=data) # type: ignore
         print(payment)
         context['data'] = payment
 
